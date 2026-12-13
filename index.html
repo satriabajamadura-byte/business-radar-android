@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c2e"><meta name="description" content="Business Radar — intelijen tren dan peluang bisnis global.">
+<title>Business Radar</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#101c2e;--gold:#e2b85b;--green:#18865b;--bg:#f4f6f9;--muted:#667085;--line:#e7ebf0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172337;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--navy);color:white;padding:20px 17px;border-radius:0 0 22px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:10px;letter-spacing:1.8px;color:#b9c6d7;font-weight:800}.title{font-size:23px;font-weight:800;margin-top:3px}.head-actions{display:flex;gap:8px}.head-actions button{border:1px solid #42516a;background:#1c2d46;color:white;border-radius:50%;width:40px;height:40px;font-size:17px}
+.hero{margin-top:17px;background:linear-gradient(135deg,#213652,#17263c);border:1px solid #354762;border-radius:18px;padding:17px}.eyebrow{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:1.4px}.hero h1{font-size:24px;line-height:1.16;margin:8px 0}.hero p{font-size:12px;color:#d3dce8;margin:0}.chips{display:flex;gap:6px;margin-top:13px}.chip{font-size:9px;font-weight:800;color:white;background:#344964;padding:6px 9px;border-radius:30px}
+main{padding:16px 14px}.page{display:none}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:end;margin:18px 2px 10px}.section-head h2{font-size:16px;margin:0}.section-head small{color:var(--muted);font-size:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font-size:24px;margin:5px 0;color:var(--navy)}.metric em{font-style:normal;font-size:10px;color:var(--muted)}
+.card{margin-bottom:9px}.row{display:flex;align-items:center;gap:10px}.symbol{width:38px;height:38px;border-radius:12px;background:#fff5dd;display:grid;place-items:center;font-size:18px;flex-shrink:0}.card h3{font-size:13px;margin:0 0 3px}.card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.tag{display:inline-block;font-size:9px;font-weight:800;border-radius:20px;padding:5px 8px;background:#e8f5ef;color:#16734e;margin-top:8px}
+.notice{background:#fff7e6;border:1px solid #f1dfb7;color:#76591d;padding:12px;border-radius:14px;font-size:11px;line-height:1.5;margin-top:12px}.notice b{display:block;margin-bottom:4px;color:#5d4517}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:transparent;color:#8791a0;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:50px}nav button span{font-size:19px}nav button.active{color:var(--green);font-weight:800}
+.page-title{font-size:23px;font-weight:800;margin:5px 0}.intro{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:15px}
+button.primary{background:var(--navy);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:700;font-size:12px}
+input,select,textarea{width:100%;border:1px solid #d9e0e8;border-radius:10px;padding:10px;background:white;font:inherit;font-size:13px;margin:5px 0 11px;color:#172337}
+label{font-size:11px;font-weight:700;color:#344054}.empty{padding:17px;border:1px dashed #cbd3de;border-radius:14px;color:var(--muted);font-size:12px;text-align:center;background:white}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.setting b{display:block;font-size:12px}.setting small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.switch{width:42px;height:24px;accent-color:var(--green)}
+footer{text-align:center;color:#98a2b3;font-size:10px;padding:18px 0}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">BUSINESS RADAR</div><div class="title">Market Intelligence</div></div><div class="head-actions"><button onclick="openPage('settings')" aria-label="Pengaturan">⚙</button><button onclick="showNotificationInfo()" aria-label="Notifikasi">♧</button></div></div>
+<div class="hero"><div class="eyebrow">GLOBAL BUSINESS WATCH</div><h1>Temukan peluang.<br>Pelajari pasarnya.</h1><p>Informasi global dengan fokus analisis Indonesia.</p><div class="chips"><span class="chip">INDONESIA</span><span class="chip">ASIA</span><span class="chip">GLOBAL</span></div></div></header>
+<main>
+<section class="page active" id="home">
+<div class="section-head"><h2>Ringkasan radar</h2><small id="syncLabel">Belum tersinkron</small></div>
+<div class="grid"><div class="metric"><small>Tren terverifikasi</small><strong>—</strong><em>Menunggu sumber data</em></div><div class="metric"><small>Peluang tersimpan</small><strong id="count">0</strong><em>Catatan di perangkat</em></div></div>
+<div class="section-head"><h2>Pembaruan</h2><small>Hemat data</small></div>
+<div class="card"><div class="row"><div class="symbol">↻</div><div style="flex:1"><h3>Periksa pembaruan</h3><p>Ambil pembaruan saat layanan data sudah terhubung.</p></div><button class="primary" onclick="refreshInfo()">Periksa</button></div></div>
+<div class="section-head"><h2>Bidang yang dipantau</h2><small>Global</small></div>
+<div class="card"><div class="row"><div class="symbol">🤖</div><div><h3>Teknologi & AI</h3><p>Otomasi, produktivitas dan layanan digital.</p></div></div></div>
+<div class="card"><div class="row"><div class="symbol">🏠</div><div><h3>Kebutuhan rumah tangga</h3><p>Produk praktis, perawatan dan efisiensi biaya.</p></div></div></div>
+<div class="card"><div class="row"><div class="symbol">⚡</div><div><h3>Energi & mobilitas</h3><p>Efisiensi energi, kendaraan dan layanan pendukung.</p></div></div></div>
+<div class="notice"><b>Status data</b>Prototipe ini belum terhubung ke penyedia berita atau tren live. Tidak ada angka pasar yang direkayasa. Pengambilan data otomatis akan memerlukan backend online.</div>
+</section>
+<section class="page" id="trends"><div class="page-title">Radar Tren</div><div class="intro">Pantau perubahan minat konsumen tanpa mengunduh gambar atau video secara otomatis.</div>
+<div class="card"><h3>Penilaian tren</h3><p>Perubahan pencarian, laju pertumbuhan, konsistensi kenaikan, wilayah, dan bukti permintaan nyata.</p></div>
+<div class="card"><h3>Siklus tren</h3><p>Baru muncul → tumbuh → matang/puncak → melemah. Durasi dihitung dari riwayat data, bukan tebakan.</p></div><div class="empty">Belum ada sinyal tren live. Koneksi sumber data belum dipasang.</div></section>
+<section class="page" id="opportunities"><div class="page-title">Deteksi Peluang Awal</div><div class="intro">Bangun daftar pantauan peluang dari negara dan industri yang ingin Anda amati. Pemindaian berita otomatis akan diaktifkan setelah sumber data terhubung.</div>
+<div class="card"><h3>Radar peluang lintas negara</h3><label>Negara / wilayah yang dipantau</label><input id="watchCountry" placeholder="Contoh: Jepang, Korea Selatan, Indonesia, Global"><label>Bidang industri</label><select id="watchSector"><option>Semua industri</option><option>Teknologi & AI</option><option>Makanan & minuman</option><option>Kesehatan</option><option>Pendidikan</option><option>Energi & lingkungan</option><option>Retail & perdagangan</option><option>Jasa & perbaikan</option><option>Transportasi & logistik</option><option>Pertanian</option><option>Keuangan</option><option>Pariwisata</option><option>Lainnya</option></select><label>Sinyal atau kata kunci yang dicari</label><input id="watchSignal" placeholder="Contoh: kebutuhan meningkat, biaya turun, teknologi baru"><button class="primary" onclick="addWatch()">Simpan daftar pantauan</button><div id="watchList" class="empty">Belum ada pantauan disimpan.</div></div>
+<div class="intro">Simpan ide usaha di perangkat. Catatan ini tidak menggunakan kuota setelah tersimpan.</div>
+<div class="card"><label>Nama peluang</label><input id="idea" placeholder="Contoh: layanan perawatan perangkat"><label>Bidang usaha</label><select id="sector"><option>Jasa</option><option>Perdagangan</option><option>Teknologi</option><option>Makanan & minuman</option><option>Energi</option><option>Pendidikan</option><option>Lainnya</option></select><label>Catatan</label><textarea id="notes" rows="3" placeholder="Calon pelanggan, masalah, dan solusi..."></textarea><button class="primary" onclick="addIdea()">Simpan peluang</button></div>
+<div class="section-head"><h2>Peluang saya</h2><small id="savedCount">0 tersimpan</small></div><div id="ideasList" class="empty">Belum ada peluang tersimpan.</div></section>
+<section class="page" id="world"><div class="page-title">Dunia Bisnis</div><div class="intro">Wilayah pemantauan untuk berita dan perkembangan industri.</div>
+<div class="card"><div class="row"><div class="symbol">🇮🇩</div><div><h3>Indonesia</h3><p>UMKM, perdagangan, konsumsi dan kebijakan.</p></div></div></div>
+<div class="card"><div class="row"><div class="symbol">🌏</div><div><h3>Asia Pasifik</h3><p>Manufaktur, teknologi, rantai pasok dan pasar berkembang.</p></div></div></div>
+<div class="card"><div class="row"><div class="symbol">🌐</div><div><h3>Amerika, Eropa & kawasan lain</h3><p>Inovasi, perusahaan global dan perubahan industri.</p></div></div></div><div class="empty">Berita aktual belum tersedia sampai penyedia berita dihubungkan.</div></section>
+<section class="page" id="learn"><div class="page-title">Akademi Bisnis</div><div class="intro">Belajar membaca peluang dan mengelola usaha.</div>
+<div class="card"><h3>01 · Memahami kebutuhan pasar</h3><p>Mulai dari masalah pelanggan, bukan sekadar produk yang sedang ramai.</p></div>
+<div class="card"><h3>02 · Menghitung modal dan margin</h3><p>Bedakan omzet, laba kotor, laba bersih, arus kas, dan titik impas.</p></div>
+<div class="card"><h3>03 · Menguji ide sebelum berinvestasi</h3><p>Wawancara calon pelanggan, uji penjualan kecil, lalu ukur hasilnya.</p></div>
+<div class="card"><h3>04 · Menganalisis pesaing</h3><p>Pelajari harga, keunggulan, saluran penjualan dan celah layanan.</p></div></section>
+<section class="page" id="settings"><div class="page-title">Pengaturan Data</div><div class="intro">Atur seberapa sering Business Radar memeriksa pembaruan. Preferensi disimpan di perangkat ini.</div>
+<div class="card"><label for="refresh">Pemeriksaan berita</label><select id="refresh" onchange="saveSettings()"><option value="6">Setiap 6 jam</option><option value="12">Setiap 12 jam</option><option value="24">Setiap 24 jam</option><option value="manual">Manual saja</option></select>
+<label for="trendRefresh">Pemeriksaan tren</label><select id="trendRefresh" onchange="saveSettings()"><option value="12">Setiap 12 jam</option><option value="24">Setiap 24 jam</option><option value="manual">Manual saja</option></select>
+<div class="setting"><div><b>Mode hemat data</b><small>Matikan gambar otomatis dan prioritaskan teks.</small></div><input class="switch" id="dataSaver" type="checkbox" checked onchange="saveSettings()"></div>
+<div class="setting"><div><b>Notifikasi prioritas tinggi</b><small>Hanya peluang dan perubahan penting.</small></div><input class="switch" id="alerts" type="checkbox" checked onchange="saveSettings()"></div>
+<div class="setting"><div><b>Simpan artikel untuk dibaca offline</b><small>Cache artikel teks saat backend tersedia.</small></div><input class="switch" id="offline" type="checkbox" checked onchange="saveSettings()"></div>
+<button class="primary" style="margin-top:13px;width:100%" onclick="saveSettings(true)">Simpan pengaturan</button></div>
+<div class="notice"><b>Catatan penting</b>Pengaturan jadwal di prototipe ini menyimpan preferensi saja. Pemeriksaan berkala di latar belakang dan notifikasi sungguhan baru aktif setelah backend, layanan push, serta izin Android dikonfigurasi.</div></section>
+<footer>Business Radar · Mobile v1.1 · Prototipe hemat data</footer>
+</main>
+<nav>
+<button class="active" data-page="home"><span>⌂</span>Beranda</button><button data-page="trends"><span>↗</span>Tren</button><button data-page="opportunities"><span>✧</span>Peluang</button><button data-page="world"><span>◎</span>Dunia</button><button data-page="learn"><span>▤</span>Belajar</button>
+</nav>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('nav button')];
+function openPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+nav.forEach(b=>b.addEventListener('click',()=>openPage(b.dataset.page)));
+function getIdeas(){try{return JSON.parse(localStorage.getItem('br_ideas')||'[]')}catch(e){return []}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getWatches(){try{return JSON.parse(localStorage.getItem('br_watches')||'[]')}catch(e){return []}}
+function renderWatches(){let a=getWatches(),el=document.getElementById('watchList');if(!el)return;if(!a.length){el.className='empty';el.textContent='Belum ada pantauan disimpan.';return}el.className='';el.innerHTML=a.map((x,i)=>`<div class="card"><b>${esc(x.country)}</b><p>${esc(x.sector)} · ${esc(x.signal||'Pantau perkembangan umum')}</p><button class="pill" onclick="deleteWatch(${i})">Hapus pantauan</button></div>`).join('')}
+function addWatch(){let country=document.getElementById('watchCountry').value.trim();if(!country){alert('Isi negara atau wilayah terlebih dahulu.');return}let a=getWatches();a.unshift({country,sector:document.getElementById('watchSector').value,signal:document.getElementById('watchSignal').value.trim()});localStorage.setItem('br_watches',JSON.stringify(a));document.getElementById('watchCountry').value='';document.getElementById('watchSignal').value='';renderWatches();alert('Daftar pantauan tersimpan di perangkat. Pemantauan otomatis menunggu koneksi sumber data.');}
+function deleteWatch(i){let a=getWatches();a.splice(i,1);localStorage.setItem('br_watches',JSON.stringify(a));renderWatches()}
+function renderIdeas(){let a=getIdeas();document.getElementById('count').textContent=a.length;document.getElementById('savedCount').textContent=a.length+' tersimpan';let el=document.getElementById('ideasList');if(!a.length){el.className='empty';el.textContent='Belum ada peluang tersimpan.';return}el.className='';el.innerHTML=a.map((x,i)=>`<div class="card"><h3>${esc(x.name)}</h3><p>${esc(x.sector)} · ${esc(x.notes||'Belum ada catatan')}</p><span class="tag">Catatan pribadi</span> <button class="pill" onclick="deleteIdea(${i})" style="float:right">Hapus</button></div>`).join('')}
+function addIdea(){let name=document.getElementById('idea').value.trim();if(!name){alert('Isi nama peluang terlebih dahulu.');return}let a=getIdeas();a.unshift({name,sector:document.getElementById('sector').value,notes:document.getElementById('notes').value.trim()});localStorage.setItem('br_ideas',JSON.stringify(a));document.getElementById('idea').value='';document.getElementById('notes').value='';renderIdeas();renderWatches();alert('Peluang tersimpan di perangkat ini.')}
+function deleteIdea(i){let a=getIdeas();a.splice(i,1);localStorage.setItem('br_ideas',JSON.stringify(a));renderIdeas()}
+function loadSettings(){let s={refresh:'6',trendRefresh:'12',dataSaver:true,alerts:true,offline:true};try{s={...s,...JSON.parse(localStorage.getItem('br_settings')||'{}')}}catch(e){};document.getElementById('refresh').value=s.refresh;document.getElementById('trendRefresh').value=s.trendRefresh;document.getElementById('dataSaver').checked=s.dataSaver;document.getElementById('alerts').checked=s.alerts;document.getElementById('offline').checked=s.offline}
+function saveSettings(show=false){let s={refresh:document.getElementById('refresh').value,trendRefresh:document.getElementById('trendRefresh').value,dataSaver:document.getElementById('dataSaver').checked,alerts:document.getElementById('alerts').checked,offline:document.getElementById('offline').checked};localStorage.setItem('br_settings',JSON.stringify(s));if(show)alert('Preferensi tersimpan di perangkat. Jadwal otomatis aktif setelah backend tersedia.')}
+function refreshInfo(){alert('Koneksi data live belum dipasang. Tombol ini akan memeriksa sumber berita dan tren setelah backend Business Radar aktif.')}
+function showNotificationInfo(){alert('Notifikasi otomatis akan diaktifkan setelah server dan layanan push dikonfigurasi serta izin diberikan.')}
+renderIdeas();loadSettings();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
